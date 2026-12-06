@@ -68,7 +68,7 @@ export function Testimonials() {
     <section className="testimonial-section section-pad">
       <div className="section-heading">
         <div>
-          <div className="eyebrow">03 / PROJECT-LED FEEDBACK</div>
+          <div className="eyebrow">PROJECT-LED FEEDBACK</div>
           <h2>
             Proof deserves
             <br />

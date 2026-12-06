@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ArrowUpRight, Menu, Check } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,7 @@ export function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="Cogriss home">
-        <Image src="/favicon.svg" alt="" width={34} height={34} />
+        <BrandMark size={34} className="brand-svg" />
         <span>
           cogriss<span className="brand-period">.</span>
         </span>
@@ -88,6 +88,7 @@ export function Footer() {
         <div>
           <Link href="/services">Services</Link>
           <Link href="/work">Work</Link>
+          <Link href="/industries">Industries</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/about">About</Link>
           <Link href="/blog">Insights</Link>

@@ -1,201 +1,156 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Code2,
-  Smartphone,
-  Workflow,
-  Cloud,
-  PenTool,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CTA, FAQs } from "@/components/site";
-import { PortfolioGrid, Testimonials } from "@/components/portfolio";
-import { Architecture } from "@/components/cogriss";
-const featured = [
+import { Testimonials } from "@/components/portfolio";
+import { KineticHero } from "@/components/kinetic-hero";
+import { KineticStack } from "@/components/kinetic-stack";
+import { BusinessChallenge } from "@/components/business-challenge";
+import { HorizontalJourney } from "@/components/horizontal-journey";
+import { CapabilitiesShowcase } from "@/components/capabilities-showcase";
+import { ProjectShowcase } from "@/components/project-showcase";
+
+const approachSteps = [
   [
-    "Web & software",
-    "web-development",
-    Code2,
-    "Websites, platforms and products built around your business.",
+    "01",
+    "Understand",
+    "Map your business goals, bottlenecks, users, and existing tools before proposing technology.",
   ],
   [
-    "Mobile applications",
-    "mobile-app-development",
-    Smartphone,
-    "Connected iOS and Android experiences, from first tap to daily use.",
+    "02",
+    "Plan",
+    "Define clear priorities, system architecture, integrations, and practical delivery milestones.",
   ],
   [
-    "AI & automation",
-    "ai-automation",
-    Workflow,
-    "Practical intelligence. Less repetitive work. More possibility.",
+    "03",
+    "Design",
+    "Validate user journeys, wireframes, and interactive prototypes so every screen has purpose.",
   ],
   [
-    "Cloud & DevOps",
-    "cloud-devops",
-    Cloud,
-    "Reliable infrastructure and a clear path from release to scale.",
+    "04",
+    "Build",
+    "Engineer web, mobile, backend, and automation systems in tested, transparent increments.",
   ],
   [
-    "UI/UX & product design",
-    "ui-ux-design",
-    PenTool,
-    "Make complex journeys feel simple, useful and intuitive.",
-  ],
-  [
-    "QA & testing",
-    "qa-testing",
-    ShieldCheck,
-    "Careful testing for confidence in every customer interaction.",
+    "05",
+    "Improve",
+    "Launch carefully, measure real usage, and evolve the system as your business grows.",
   ],
 ] as const;
+
+const partnerPillars = [
+  [
+    "01",
+    "One partner across strategy, design & code",
+    "No handoff gaps between marketing discovery, UX design, custom software, and automation.",
+  ],
+  [
+    "02",
+    "Built around real business workflows",
+    "We design around how your sales, operations, accounts, and customers actually interact.",
+  ],
+  [
+    "03",
+    "Practical technology, transparent progress",
+    "Honest scoping, readable dashboards, human-guided AI, and maintainable engineering from day one.",
+  ],
+] as const;
+
 export default function Home() {
   return (
     <main>
-      <section className="c-hero">
-        <div className="hero-kicker">
-          <span>YOUR END-TO-END TECHNOLOGY PARTNER</span>
-          <span>DESIGN. BUILD. LAUNCH. SCALE.</span>
-        </div>
-        <div className="c-hero-grid">
-          <div>
-            <div className="label-line">
-              GOOD IDEAS DESERVE GREAT ENGINEERING
+      {/* 01 / HERO (designup.io-inspired kinetic 3D particle hero) */}
+      <KineticHero />
+
+      {/* Kinetic technology marquee bridging hero -> challenge */}
+      <KineticStack />
+
+      {/* 02 / THE BUSINESS CHALLENGE */}
+      <BusinessChallenge />
+
+      {/* 03 / BUSINESS TRANSFORMATION STORIES (LEFT-TO-RIGHT SCROLL JOURNEY) */}
+      <HorizontalJourney />
+
+      {/* 04 / WHAT WE BUILD (designup.io-style 3D runway pullback) */}
+      <CapabilitiesShowcase />
+
+      {/* 05 / SELECTED WORK (bdsn.club full-bleed parallax showcase) */}
+      <section className="work-section work-showcase-section" id="selected-work">
+        <div className="section-pad work-showcase-head">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">05 / SELECTED WORK</div>
+              <h2>
+                See the thinking.
+                <br />
+                <span>Feel the difference.</span>
+              </h2>
             </div>
-            <h1>
-              From <em>idea.</em>
-              <br />
-              To <em className="green">impact.</em>
-            </h1>
-            <p>
-              We design and build digital products that move your business
-              forward. Web, mobile, AI and cloud — connected by one technology
-              partner.
-            </p>
-            <div className="hero-actions">
-              <Link href="/contact" className="pill lime">
-                Start your project <ArrowUpRight size={19} />
-              </Link>
-              <Link href="/work" className="quiet-link">
+            <div>
+              <p>
+                Real product work across mobile, web, commerce, and internal
+                platforms. Screens and contribution details come from our supplied
+                portfolio.
+              </p>
+              <Link href="/work" className="text-link">
                 Explore our work <ArrowUpRight size={18} />
               </Link>
             </div>
           </div>
-          <Architecture />
         </div>
-        <div className="hero-foot">
-          <span>BUILT FOR AMBITIOUS BUSINESSES. DESIGNED AROUND PEOPLE.</span>
-          <a href="#capabilities">
-            Discover Cogriss <ArrowDown size={15} />
-          </a>
-        </div>
+        <ProjectShowcase />
       </section>
-      <section className="stack-strip" aria-label="Our technology toolkit">
-        <span>
-          THE RIGHT TOOLS.
-          <br />
-          <b>FOR YOUR NEXT CHAPTER.</b>
-        </span>
-        {["React", "Next.js", "Flutter", "Laravel", "Node.js", "AWS"].map(
-          (t) => (
-            <span className="tech-badge" key={t}>
-              {t}
-            </span>
-          ),
-        )}
-      </section>
-      <section className="section-pad capability-section" id="capabilities">
+
+      <Testimonials />
+
+      {/* 06 / OUR APPROACH */}
+      <section className="process-section section-pad" id="our-approach">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">01 / CONNECTED CAPABILITIES</div>
+            <div className="eyebrow">06 / OUR APPROACH</div>
             <h2>
-              Everything it takes.
+              Understand first.
               <br />
-              <span>One committed partner.</span>
+              <span>Build what lasts.</span>
             </h2>
           </div>
-          <div>
-            <p>
-              From the first conversation to the next release,
-              <br />
-              we connect every part of the product journey.
-            </p>
-            <Link href="/services" className="text-link">
-              All services <ArrowUpRight size={18} />
-            </Link>
-          </div>
+          <Link href="/process" className="text-link">
+            Our full delivery process <ArrowUpRight size={18} />
+          </Link>
         </div>
-        <div className="cap-grid">
-          {featured.map(([name, slug, Icon, desc], i) => (
-            <Link key={slug} href={"/services/" + slug} className="cap-card">
-              <div>
-                <Icon size={27} />
-                <span>0{i + 1}</span>
-              </div>
-              <h3>{name}</h3>
+        <div className="approach-grid">
+          {approachSteps.map(([num, title, desc]) => (
+            <div className="approach-step" key={num}>
+              <span>{num}</span>
+              <h3>{title}</h3>
               <p>{desc}</p>
-              <ArrowUpRight className="cap-arrow" size={22} />
-            </Link>
+            </div>
           ))}
         </div>
       </section>
-      <section className="work-section section-pad" id="selected-work">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">02 / SELECTED WORK</div>
-            <h2>
-              See the thinking.
-              <br />
-              <span>Feel the difference.</span>
-            </h2>
-          </div>
-          <div>
-            <p>
-              Real product work across mobile, web and backend systems.
-              <br />
-              Screens and contribution details come from the supplied portfolio.
-            </p>
-            <Link href="/work" className="text-link">
-              Explore our work <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-        <PortfolioGrid />
-      </section>
-      <Testimonials />
-      <section className="partner-section section-pad">
+
+      {/* 07 / WHY COGRISS */}
+      <section className="partner-section section-pad" id="why-cogriss">
         <div>
-          <div className="eyebrow">04 / THE COGRISS APPROACH</div>
+          <div className="eyebrow">07 / WHY COGRISS</div>
           <h2>
-            A better build.
+            One technology partner.
             <br />A clearer journey.
             <br />
             <span>A longer view.</span>
           </h2>
+          <p className="partner-intro-copy">
+            Instead of coordinating separate marketing freelancers, web
+            agencies, software vendors, and automation consultants, work with
+            one aligned team that connects strategy, engineering, and ongoing
+            improvement.
+          </p>
           <Link className="text-link" href="/about">
-            Get to know Cogriss <ArrowUpRight size={18} />
+            Get to know COGRISS <ArrowUpRight size={18} />
           </Link>
         </div>
         <div className="principles">
-          {[
-            [
-              "01",
-              "One connected journey",
-              "Strategy, design, engineering, testing and support work toward the same business goal.",
-            ],
-            [
-              "02",
-              "Progress you can see",
-              "Defined milestones, working increments and clear conversations keep decisions moving.",
-            ],
-            [
-              "03",
-              "Partnership beyond launch",
-              "Plan for maintenance, monitoring and your next product improvements from day one.",
-            ],
-          ].map(([n, t, d]) => (
-            <div key={n}>
+          {partnerPillars.map(([n, t, d]) => (
+            <div className="why-card" key={n}>
               <span>{n}</span>
               <div>
                 <h3>{t}</h3>
@@ -205,53 +160,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="process-section section-pad">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">
-              05 / FROM FIRST QUESTION TO WHAT’S NEXT
-            </div>
-            <h2>
-              A clear path
-              <br />
-              <span>from idea to scale.</span>
-            </h2>
-          </div>
-          <Link href="/process" className="text-link">
-            Our full process <ArrowUpRight size={18} />
-          </Link>
-        </div>
-        <div className="process-grid">
-          {[
-            [
-              "01",
-              "Discover",
-              "Understand the business, the users and the problem worth solving.",
-            ],
-            [
-              "02",
-              "Design",
-              "Explore and validate a direction before development starts.",
-            ],
-            [
-              "03",
-              "Build & test",
-              "Deliver working increments, with quality built into every release.",
-            ],
-            [
-              "04",
-              "Launch & evolve",
-              "Release with care and keep improving around real needs.",
-            ],
-          ].map(([n, t, d]) => (
-            <div key={n}>
-              <span>{n}</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
       <section className="industry-band section-pad">
         <div className="eyebrow">BUILT AROUND YOUR WORLD</div>
         <h2>
@@ -277,6 +186,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+
       <section className="faq-section section-pad">
         <div>
           <div className="eyebrow">BEFORE WE BUILD</div>
@@ -288,6 +198,8 @@ export default function Home() {
         </div>
         <FAQs />
       </section>
+
+      {/* 08 / FINAL CTA */}
       <CTA />
     </main>
   );
