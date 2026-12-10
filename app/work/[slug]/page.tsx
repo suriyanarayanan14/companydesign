@@ -62,7 +62,6 @@ export default async function Project({
         <div>
           <div className="eyebrow">THE PROJECT</div>
           <h2>{p.headline}</h2>
-          <p className="sample-note">{p.note}</p>
         </div>
         <div className="case-copy">
           <h3>The challenge</h3>

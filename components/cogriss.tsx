@@ -8,8 +8,6 @@ import {
   Cloud,
   TrendingUp,
   Search,
-  Sun,
-  Moon,
   ArrowUpRight,
 } from "lucide-react";
 import {
@@ -102,12 +100,9 @@ export function Architecture() {
 }
 export function SiteTools() {
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
   const router = useRouter();
   useEffect(() => {
-    const chosen = localStorage.getItem("cogriss-theme") === "light";
-    document.documentElement.dataset.theme = chosen ? "light" : "dark";
-    const frame = requestAnimationFrame(() => setLight(chosen));
+    document.documentElement.dataset.theme = "dark";
     const k = (e: KeyboardEvent) => {
       if (
         e.key === "/" &&
@@ -122,7 +117,6 @@ export function SiteTools() {
     };
     document.addEventListener("keydown", k);
     return () => {
-      cancelAnimationFrame(frame);
       document.removeEventListener("keydown", k);
     };
   }, []);
@@ -134,17 +128,6 @@ export function SiteTools() {
         onClick={() => setOpen(true)}
       >
         <Search size={18} />
-      </button>
-      <button
-        className="icon-button"
-        aria-label={light ? "Use dark theme" : "Use light theme"}
-        onClick={() => {
-          setLight(!light);
-          document.documentElement.dataset.theme = light ? "dark" : "light";
-          localStorage.setItem("cogriss-theme", light ? "dark" : "light");
-        }}
-      >
-        {light ? <Moon size={18} /> : <Sun size={18} />}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="search-dialog">
@@ -162,12 +145,9 @@ export function SiteTools() {
                 {[
                   ["Home", "/"],
                   ["About", "/about"],
-                  ["Industries", "/industries"],
                   ["Work", "/work"],
                   ["Process", "/process"],
-                  ["Pricing", "/pricing"],
                   ["Insights", "/blog"],
-                  ["Careers", "/careers"],
                   ["Get a quote", "/contact"],
                 ].map(([t, h]) => (
                   <CommandItem

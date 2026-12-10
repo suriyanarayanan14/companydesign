@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { ArrowUpRight, Menu, Check } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
@@ -20,7 +21,11 @@ import {
 import { SiteTools } from "@/components/cogriss";
 import { PortfolioGrid } from "@/components/portfolio";
 import { services } from "@/lib/content";
+// Add your business email here before launch.
+const CONTACT_EMAIL: string = "";
+
 export function Header() {
+  const path = usePathname();
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="Cogriss home">
@@ -30,16 +35,14 @@ export function Header() {
         </span>
       </Link>
       <nav aria-label="Main navigation">
-        <Link href="/services">Services</Link>
-        <Link href="/work">Work</Link>
-        <Link href="/industries">Industries</Link>
-        <Link href="/process">Process</Link>
-        <Link href="/about">About</Link>
+        {[["Services", "/services"], ["Our work", "/work"], ["How we work", "/process"], ["About", "/about"]].map(([t, h]) => (
+          <Link href={h} key={h} aria-current={path.startsWith(h) ? "page" : undefined}>{t}</Link>
+        ))}
       </nav>
       <div className="header-tools">
         <SiteTools />
         <Link className="pill header-cta" href="/contact">
-          Get a quote <ArrowUpRight size={17} />
+          Talk to us <ArrowUpRight size={17} />
         </Link>
       </div>
       <Dialog>
@@ -50,16 +53,14 @@ export function Header() {
         </DialogTrigger>
         <DialogContent className="menu-dialog">
           <DialogTitle>Explore Cogriss</DialogTitle>
-          <DialogDescription>From idea to scale.</DialogDescription>
+          <DialogDescription>Websites, apps and business software.</DialogDescription>
           {[
             ["Services", "/services"],
             ["Work", "/work"],
-            ["Industries", "/industries"],
             ["Process", "/process"],
-            ["Pricing", "/pricing"],
             ["About", "/about"],
             ["Insights", "/blog"],
-            ["Get a quote", "/contact"],
+            ["Talk to us", "/contact"],
           ].map(([t, h]) => (
             <DialogClose asChild key={h}>
               <Link href={h}>
@@ -75,43 +76,39 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer>
-      <div className="footer-top">
-        <Link href="/" className="footer-logo">
-          cogriss<span>.</span>
-        </Link>
-        <p>
-          Design. Build. Launch. Scale.
-          <br />
-          Your next chapter starts here.
-        </p>
+    <footer className="ft">
+      <div className="ft-grid">
         <div>
-          <Link href="/services">Services</Link>
-          <Link href="/work">Work</Link>
-          <Link href="/industries">Industries</Link>
-          <Link href="/pricing">Pricing</Link>
+          <Link href="/" className="ft-logo">cogriss<span>.</span></Link>
+          <p>We build websites, mobile apps and business software that help you reach customers and save time.</p>
+          <p>Chennai, India</p>
+          {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          {services.map((s) => (
+            <Link href={`/services/${s.slug}`} key={s.slug}>{s.name}</Link>
+          ))}
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
           <Link href="/about">About</Link>
+          <Link href="/work">Our work</Link>
+          <Link href="/process">How we work</Link>
           <Link href="/blog">Insights</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/contact">Contact</Link>
+        </nav>
+        <div>
+          <h2>Start a project</h2>
+          <p>Tell us what you need. We’ll help you find the next step.</p>
+          <Link href="/contact" className="pill lime">Talk to us <ArrowUpRight size={18} /></Link>
         </div>
       </div>
-      <div className="legal-links">
-        {[
-          ["Privacy policy", "privacy-policy"],
-          ["Terms of use", "terms-of-service"],
-          ["Cookie policy", "cookie-policy"],
-          ["Refund policy", "refund-policy"],
-        ].map(([t, s]) => (
-          <Link href={"/legal/" + s} key={s}>
-            {t}
-          </Link>
-        ))}
-      </div>
-      <div className="footer-bottom">
+      <div className="ft-bottom">
         <span>© {new Date().getFullYear()} Cogriss</span>
-        <span>Technology that moves your business forward.</span>
-        <span>Development preview · Portfolio content</span>
+        <div>
+          <Link href="/legal/privacy-policy">Privacy policy</Link>
+          <Link href="/legal/terms-of-service">Terms of use</Link>
+        </div>
       </div>
     </footer>
   );
@@ -276,7 +273,7 @@ export function FAQs() {
         ],
         [
           "Do you work with clients outside Chennai?",
-          "The proposed service model supports remote collaboration across India and internationally, with agreed meeting times and regular progress updates.",
+          "We support remote collaboration across India and internationally, with agreed meeting times and regular progress updates.",
         ],
       ].map(([q, a], i) => (
         <AccordionItem value={"" + i} key={q}>
@@ -416,8 +413,7 @@ export function EnquiryForm() {
         />
       </label>
       <p className="form-note">
-        Preview form: prepare and download your project brief. Enquiry delivery
-        is not connected yet; your details are not sent or stored.
+        {CONTACT_EMAIL ? "Prepare your brief, then send it to us by email." : "Online sending is not available yet. You can download your brief."}
       </p>
       <button className="pill lime" type="submit">
         Prepare project enquiry <ArrowUpRight size={20} />
@@ -427,7 +423,10 @@ export function EnquiryForm() {
           <Check />
           <div>
             <strong>Your project brief is ready.</strong>
-            <p>Download a copy of your brief. No enquiry has been sent.</p>
+            <p>Your enquiry has not been sent yet.</p>
+            {CONTACT_EMAIL && (
+              <a href={`mailto:${CONTACT_EMAIL}?subject=Project enquiry&body=${encodeURIComponent(prepared)}`}>Send by email ↗</a>
+            )}
             <button type="button" onClick={download}>
               Download enquiry ↓
             </button>

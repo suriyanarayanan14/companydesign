@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Quote } from "lucide-react";
-import { projects, team, testimonials } from "@/lib/content";
+import { ArrowUpRight } from "lucide-react";
+import { projects, team } from "@/lib/content";
 
 export function PortfolioVisual({
   image,
@@ -47,7 +47,6 @@ export function PortfolioGrid() {
             <span className="project-open" aria-hidden="true">
               <ArrowUpRight />
             </span>
-            <span className="project-type">REAL PROJECT</span>
           </div>
           <div className="project-caption">
             <h3>
@@ -63,54 +62,11 @@ export function PortfolioGrid() {
   );
 }
 
-export function Testimonials() {
-  return (
-    <section className="testimonial-section section-pad">
-      <div className="section-heading">
-        <div>
-          <div className="eyebrow">PROJECT-LED FEEDBACK</div>
-          <h2>
-            Proof deserves
-            <br />
-            <span>the right words.</span>
-          </h2>
-        </div>
-        <p>
-          Temporary testimonial copy is included for layout review.
-          <br />
-          Replace it with approved client feedback before launch.
-        </p>
-      </div>
-      <div className="testimonial-grid">
-        {testimonials.map((item) => (
-          <article className="testimonial-card" key={item.project}>
-            <Quote aria-hidden="true" />
-            <blockquote>“{item.quote}”</blockquote>
-            <div>
-              <strong>{item.project}</strong>
-              <span>{item.attribution}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function TeamGrid() {
   return (
     <div className="team-grid">
       {team.map((member) => (
         <article className="team-card" key={member.name}>
-          <div className="team-photo">
-            <Image
-              src={member.image}
-              alt={`Temporary portrait placeholder for ${member.name}`}
-              fill
-              sizes="(max-width: 560px) 88vw, (max-width: 1000px) 44vw, 20vw"
-            />
-            <span>PHOTO PLACEHOLDER</span>
-          </div>
           <div className="team-copy">
             <span>{member.initials}</span>
             <h3>{member.name}</h3>

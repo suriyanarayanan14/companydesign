@@ -430,11 +430,6 @@ export function KineticHero() {
           aria-hidden="true"
         />
 
-        {/* Top subtle studio bar */}
-        <div className="du-hero-meta">
-          <span>DIGITAL TRANSFORMATION &amp; PRODUCT ENGINEERING</span>
-          <span>DESIGN · BUILD · AUTOMATE · SCALE</span>
-        </div>
 
         {/* Centerpiece Typography framing the monumental Particle C */}
         <div className="du-hero-center">
@@ -452,15 +447,14 @@ export function KineticHero() {
               To <em>impact.</em>
             </p>
             <p className="du-hero-sub">
-              Web, mobile, AI workflows &amp; product design — turning manual
-              business habits into one connected digital system.
+              We build websites, mobile apps and business software that help you reach customers and save time.
             </p>
             <div className="du-hero-actions">
               <Link href="/contact" className="pill lime">
                 Start your project <ArrowUpRight size={18} />
               </Link>
-              <a href="#transformation-stories" className="du-hero-ghost">
-                See the transformation <ArrowDown size={16} />
+              <a href="#how-we-help" className="du-hero-ghost">
+                See how we help <ArrowDown size={16} />
               </a>
             </div>
           </div>
@@ -469,7 +463,7 @@ export function KineticHero() {
         {/* Bottom-center Scroll cue */}
         <a
           ref={scrollHintRef}
-          href="#business-challenge"
+          href="#how-we-help"
           className="du-scroll-cue"
         >
           <span>Scroll</span>

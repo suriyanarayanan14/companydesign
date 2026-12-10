@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CTA } from "@/components/site";
 import { TeamGrid } from "@/components/portfolio";
 export const metadata = {
@@ -94,24 +93,7 @@ export default function About() {
             business analysis and growth.
           </p>
         </div>
-        <div className="notice team-notice">
-          Temporary portrait graphics and short biographies are included for
-          design review. Replace them with approved team photos and final bios
-          before launch.
-        </div>
         <TeamGrid />
-      </section>
-      <section className="section-pad">
-        <div className="section-heading">
-          <h2>
-            Build your
-            <br />
-            <span>next chapter with us.</span>
-          </h2>
-          <Link className="text-link" href="/careers">
-            Explore careers ↗
-          </Link>
-        </div>
       </section>
       <CTA />
     </main>

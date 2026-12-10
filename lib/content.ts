@@ -42,20 +42,6 @@ export const services = [
     stack: "Node.js · Laravel · PostgreSQL · MySQL",
   },
   {
-    slug: "ai-automation",
-    name: "AI & automation",
-    eyebrow: "LESS REPETITION. MORE POSSIBILITY.",
-    description:
-      "Connect your tools, streamline repetitive work and put practical AI into the hands of your team.",
-    deliverables: [
-      "Workflow discovery & automation",
-      "AI assistants & knowledge search",
-      "Document processing & OCR",
-      "Third-party integrations & human review",
-    ],
-    stack: "AI APIs · Node.js · Workflow integrations",
-  },
-  {
     slug: "ecommerce",
     name: "E-commerce",
     eyebrow: "FROM BROWSING TO BUYING",
@@ -70,73 +56,18 @@ export const services = [
     stack: "Shopify · WooCommerce · Custom commerce",
   },
   {
-    slug: "design-support",
-    name: "Design, QA & support",
-    eyebrow: "DETAILS MAKE THE DIFFERENCE",
+    slug: "ai-automation",
+    name: "AI & automation",
+    eyebrow: "LESS REPETITION. MORE POSSIBILITY.",
     description:
-      "Better product decisions, careful testing and a dependable foundation for what comes next.",
+      "Connect your tools, streamline repetitive work and put practical AI into the hands of your team.",
     deliverables: [
-      "UI/UX design & Figma prototypes",
-      "Functional, API & regression testing",
-      "Cloud deployment & monitoring",
-      "Maintenance & dedicated development teams",
+      "Workflow discovery & automation",
+      "AI assistants & knowledge search",
+      "Document processing & OCR",
+      "Third-party integrations & human review",
     ],
-    stack: "Figma · Postman · Cloud platforms · CI/CD",
-  },
-  {
-    slug: "cloud-devops",
-    name: "Cloud & DevOps",
-    eyebrow: "READY FOR WHAT COMES NEXT",
-    description: "A reliable foundation for deployment, monitoring and growth.",
-    deliverables: [
-      "Cloud architecture & migration",
-      "CI/CD pipelines & Docker",
-      "Monitoring, backups & recovery",
-      "Performance & infrastructure optimisation",
-    ],
-    stack: "AWS \u00b7 Azure \u00b7 Google Cloud \u00b7 Docker",
-  },
-  {
-    slug: "ui-ux-design",
-    name: "UI/UX & product design",
-    eyebrow: "CLARITY BY DESIGN",
-    description:
-      "Turn business requirements into interfaces people can understand and use.",
-    deliverables: [
-      "Discovery & user journeys",
-      "Wireframes & interactive prototypes",
-      "Design systems & responsive UI",
-      "Usability review & developer handoff",
-    ],
-    stack: "Figma \u00b7 Design systems \u00b7 Prototyping",
-  },
-  {
-    slug: "qa-testing",
-    name: "QA & testing",
-    eyebrow: "CONFIDENCE IN EVERY RELEASE",
-    description:
-      "Find issues before your customers do, with testing connected to real user journeys.",
-    deliverables: [
-      "Functional & regression testing",
-      "API & integration testing",
-      "Cross-browser & mobile testing",
-      "Performance checks & release reports",
-    ],
-    stack: "Postman \u00b7 Selenium \u00b7 TestNG \u00b7 SQL",
-  },
-  {
-    slug: "cybersecurity",
-    name: "Cybersecurity",
-    eyebrow: "SECURITY FROM THE START",
-    description:
-      "Identify application risks and strengthen the systems your business depends on.",
-    deliverables: [
-      "Application & API security review",
-      "Authentication & access hardening",
-      "Vulnerability assessment",
-      "Backup & recovery planning",
-    ],
-    stack: "Secure development \u00b7 Access controls \u00b7 Security reviews",
+    stack: "AI APIs · Node.js · Workflow integrations",
   },
   {
     slug: "digital-marketing",
@@ -151,62 +82,6 @@ export const services = [
       "Conversion measurement & optimisation",
     ],
     stack: "Search Console \u00b7 Analytics \u00b7 Content strategy",
-  },
-  {
-    slug: "it-consulting",
-    name: "IT consulting",
-    eyebrow: "DECISIONS WITH DIRECTION",
-    description:
-      "Make technology decisions with a clear view of your goals, constraints and next steps.",
-    deliverables: [
-      "Technology & architecture review",
-      "Digital transformation roadmap",
-      "Legacy modernisation planning",
-      "Scalability & cloud consulting",
-    ],
-    stack: "Architecture \u00b7 Technical audits \u00b7 Roadmaps",
-  },
-  {
-    slug: "dedicated-teams",
-    name: "Dedicated development teams",
-    eyebrow: "YOUR TEAM, EXTENDED",
-    description:
-      "Add the delivery skills your roadmap needs with an agreed engagement and communication rhythm.",
-    deliverables: [
-      "Full-stack & mobile developers",
-      "Product designers & QA engineers",
-      "DevOps & technical leadership",
-      "Sprint planning & delivery reporting",
-    ],
-    stack: "React \u00b7 Flutter \u00b7 Laravel \u00b7 QA \u00b7 DevOps",
-  },
-  {
-    slug: "managed-support",
-    name: "Maintenance & managed support",
-    eyebrow: "CARE BEYOND LAUNCH",
-    description:
-      "Keep your digital product dependable while making room for continuous improvement.",
-    deliverables: [
-      "Bug fixes & maintenance",
-      "Security & dependency updates",
-      "Monitoring & database care",
-      "Enhancements & technical support",
-    ],
-    stack: "Monitoring \u00b7 Release management \u00b7 Maintenance",
-  },
-  {
-    slug: "saas-development",
-    name: "SaaS product development",
-    eyebrow: "FROM PRODUCT TO PLATFORM",
-    description:
-      "Plan, build and evolve subscription software around a clear user need.",
-    deliverables: [
-      "Product discovery & MVP planning",
-      "Multi-tenant architecture",
-      "Subscriptions & access management",
-      "Product analytics & ongoing development",
-    ],
-    stack: "React \u00b7 Node.js \u00b7 PostgreSQL \u00b7 Cloud",
   },
 ];
 export const projects = [
@@ -247,7 +122,7 @@ export const projects = [
         url: "https://play.google.com/store/apps/details?id=gogoldo.customer.app",
       },
     ],
-    note: "Customer and shop-owner application screens with the website shown for product context.",
+    note: "Screens from the customer and shop-owner apps, with the website.",
   },
   {
     slug: "urban-rider",
@@ -277,7 +152,7 @@ export const projects = [
       "/projects/urban-rider/wallet.jpeg",
     ],
     links: [],
-    note: "Development-stage project. Supplied images show the captain application; the product is not marked as live.",
+    note: "Screens from the captain app. This product is in development.",
   },
   {
     slug: "boothmaven",
@@ -315,7 +190,7 @@ export const projects = [
         url: "https://apps.apple.com/in/app/boothmaven/id6760689070",
       },
     ],
-    note: "Application screens show contact management, networking and scanning workflows.",
+    note: "Contact management, networking and card scanning screens.",
   },
   {
     slug: "sparewares",
@@ -350,7 +225,7 @@ export const projects = [
         url: "https://play.google.com/store/apps/details?id=com.vcw.sparewares",
       },
     ],
-    note: "Website screenshot and supplied mobile promotional visuals. Product text visible inside images is not presented as a Cogriss performance claim.",
+    note: "The website and mobile app visuals.",
   },
   {
     slug: "coffer",
@@ -380,62 +255,7 @@ export const projects = [
       "/projects/coffer/about-coffer.png",
     ],
     links: [{ label: "Website", url: "https://cofferapl.com/" }],
-    note: "Screenshots show the homepage, product categories and company information.",
-  },
-  {
-    slug: "city-academy",
-    name: "City Academy",
-    category: "EDUCATION · ADMIN PLATFORM",
-    filter: "Web",
-    tag: "Education · Admin dashboard",
-    headline: "Practical tools for the team behind an education platform.",
-    description:
-      "Administrative functionality, data management and dashboard improvements for an education and training platform.",
-    challenge:
-      "Internal teams needed dependable dashboard interfaces and data-management workflows to support platform operations.",
-    solution:
-      "Administrative features, dashboard improvements, debugging and ongoing maintenance were delivered for the internal platform.",
-    stack: [
-      "Web application",
-      "Admin dashboard",
-      "Data management",
-      "QA and maintenance",
-    ],
-    scope: [
-      "Administrative functionality",
-      "Data-management features",
-      "Dashboard interface improvements",
-      "Debugging and platform maintenance",
-    ],
-    cover: "/projects/city-academy/homepage.png",
-    images: [
-      "/projects/city-academy/homepage.png",
-      "/projects/city-academy/course-discovery.png",
-      "/projects/city-academy/business-about.png",
-    ],
-    links: [{ label: "Public website", url: "https://www.city-academy.com/" }],
-    note: "Public-site screenshots provide project context. The documented contribution relates to the administration dashboard, not the public pages shown.",
-  },
-];
-
-export const testimonials = [
-  {
-    project: "GoGoldo",
-    quote:
-      "The team connected customer, shop-owner and backend workflows into one coordinated product delivery.",
-    attribution: "Sample testimonial · Replace with an approved client quote",
-  },
-  {
-    project: "BoothMaven",
-    quote:
-      "Complex networking and contact-capture workflows became a focused, practical mobile experience.",
-    attribution: "Sample testimonial · Replace with an approved client quote",
-  },
-  {
-    project: "Sparewares",
-    quote:
-      "Web and mobile delivery stayed aligned while features, integrations and interface improvements moved forward.",
-    attribution: "Sample testimonial · Replace with an approved client quote",
+    note: "Homepage, product categories and company pages.",
   },
 ];
 
@@ -444,35 +264,30 @@ export const team = [
     name: "Mathan Kumar",
     role: "Full Stack Developer",
     initials: "MK",
-    image: "/team/mathan-kumar.svg",
     focus: "Web platforms, APIs and end-to-end product delivery.",
   },
   {
     name: "Jawahar Sriram",
     role: "Java Backend Developer",
     initials: "JS",
-    image: "/team/jawahar-sriram.svg",
     focus: "Java services, backend systems and database-driven applications.",
   },
   {
     name: "Aravindh",
     role: "QA & Business Development Executive",
     initials: "AR",
-    image: "/team/aravindh.svg",
     focus: "Product quality, client requirements and business development.",
   },
   {
     name: "Arunachalam",
     role: "SEO & Business Analyst",
     initials: "AU",
-    image: "/team/arunachalam.svg",
     focus: "Search visibility, requirements analysis and business insights.",
   },
   {
     name: "Suriya Narayanan",
     role: "Full Stack & Mobile App Developer",
     initials: "SN",
-    image: "/team/suriya-narayanan.svg",
     focus: "Connected web and mobile products, APIs and production releases.",
   },
 ];
