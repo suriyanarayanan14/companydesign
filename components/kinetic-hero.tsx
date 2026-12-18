@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { COGRISS_MARK_PATH } from "@/components/brand-mark";
 
 interface Particle {
@@ -132,11 +132,7 @@ export function KineticHero() {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const titleTopRef = useRef<HTMLDivElement | null>(null);
   const titleBottomRef = useRef<HTMLDivElement | null>(null);
-  const scrollHintRef = useRef<HTMLAnchorElement | null>(null);
-  const cursorRef = useRef<HTMLDivElement | null>(null);
-  const tickRef = useRef<HTMLSpanElement | null>(null);
 
-  const [cursorVisible, setCursorVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const pointerRef = useRef({
@@ -177,7 +173,7 @@ export function KineticHero() {
       const p = Math.min(1, Math.max(0, -rect.top / scrollable));
       scrollProgressRef.current = p;
 
-      // Animate typography scale/opacity & scroll hint on scroll
+      // Animate typography scale/opacity on scroll
       if (titleTopRef.current) {
         const fade = Math.max(0, 1 - p * 2.6);
         titleTopRef.current.style.opacity = String(fade);
@@ -187,12 +183,6 @@ export function KineticHero() {
         const fade = Math.max(0, 1 - p * 2.2);
         titleBottomRef.current.style.opacity = String(fade);
         titleBottomRef.current.style.transform = `translate3d(0, ${p * 65}px, 0) scale(${1 + p * 0.18})`;
-      }
-      if (scrollHintRef.current) {
-        scrollHintRef.current.style.opacity = String(Math.max(0, 1 - p * 5));
-      }
-      if (tickRef.current) {
-        tickRef.current.style.transform = `scaleY(${Math.min(1, 0.2 + p * 0.8)})`;
       }
     };
 
@@ -392,16 +382,10 @@ export function KineticHero() {
     pointerRef.current.nx = nx;
     pointerRef.current.ny = ny;
     pointerRef.current.active = true;
-
-    if (!cursorVisible) setCursorVisible(true);
-    if (cursorRef.current) {
-      cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
-    }
   };
 
   const handlePointerLeave = () => {
     pointerRef.current.active = false;
-    setCursorVisible(false);
   };
 
   return (
@@ -422,14 +406,6 @@ export function KineticHero() {
           className="du-hero-canvas"
           aria-hidden="true"
         />
-
-        {/* Custom floating ring cursor (inspired by designup.io) */}
-        <div
-          ref={cursorRef}
-          className={`du-hero-cursor ${cursorVisible ? "is-visible" : ""}`}
-          aria-hidden="true"
-        />
-
 
         {/* Centerpiece Typography framing the monumental Particle C */}
         <div className="du-hero-center">
@@ -458,25 +434,6 @@ export function KineticHero() {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Bottom-center Scroll cue */}
-        <a
-          ref={scrollHintRef}
-          href="#how-we-help"
-          className="du-scroll-cue"
-        >
-          <span>Scroll</span>
-          <ChevronDown size={18} />
-        </a>
-
-        {/* Right-edge chapter indicator (01 with animated tick rail) */}
-        <div className="du-chapter-rail" aria-hidden="true">
-          <span className="du-rail-line" />
-          <strong>01</strong>
-          <span className="du-rail-track">
-            <span ref={tickRef} className="du-rail-fill" />
-          </span>
         </div>
       </div>
     </section>
