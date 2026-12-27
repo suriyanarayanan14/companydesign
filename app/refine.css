@@ -105,3 +105,17 @@ main>section{color:var(--foreground)}
 .cta-section .big-cta,.cta-section .big-cta svg{color:var(--foreground)}
 .cta-section .big-cta span{color:var(--lime)}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* Search popup ("Explore Cogriss"): single sleek list scrollbar & clean input focus */
+.search-dialog{display:flex;flex-direction:column;gap:12px;overflow:hidden;max-height:min(85dvh,560px);border-color:var(--border);color-scheme:dark}
+html[data-theme=light] .search-dialog{color-scheme:light}
+.search-dialog [data-slot="dialog-title"]{font-size:1.35rem;letter-spacing:-.025em;line-height:1.2}
+.search-dialog [data-slot="dialog-close"]:focus-visible{outline-offset:2px}
+.search-dialog [data-slot="command"]{flex:1;min-height:0;background:transparent}
+.search-dialog [data-slot="command-input-wrapper"]{height:auto;padding:4px 12px;border-bottom:1px solid var(--border);transition:border-color .15s}
+.search-dialog [data-slot="command-input-wrapper"]:focus-within{border-bottom-color:var(--lime)}
+.search-dialog [data-slot="command-input"]:focus-visible{outline:none}
+.search-dialog [data-slot="command-list"]{max-height:min(320px,48dvh);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.search-dialog [data-slot="command-list"]::-webkit-scrollbar{width:6px}
+.search-dialog [data-slot="command-list"]::-webkit-scrollbar-track{background:transparent}
+.search-dialog [data-slot="command-list"]::-webkit-scrollbar-thumb{background:var(--border);border-radius:9999px}
