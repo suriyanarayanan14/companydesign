@@ -288,6 +288,10 @@ export function EnquiryForm() {
   const [selected, setSelected] = useState<string[]>([]);
   const [prepared, setPrepared] = useState("");
   const [requestedPackage, setRequestedPackage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [delivered, setDelivered] = useState<boolean | null>(null);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
       setRequestedPackage(
@@ -296,13 +300,62 @@ export function EnquiryForm() {
     );
     return () => cancelAnimationFrame(frame);
   }, []);
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError("");
+    setDelivered(null);
+    setSubmitting(true);
+
     const f = new FormData(e.currentTarget);
-    setPrepared(
-      `COGRISS PROJECT ENQUIRY\nPackage: ${requestedPackage || "To discuss"}\nName: ${f.get("name")}\nEmail: ${f.get("email")}\nPhone: ${f.get("phone") || "Not specified"}\nCompany: ${f.get("company") || "Not specified"}\nServices: ${selected.join(", ") || "Let’s discuss"}\nBudget: ${f.get("budget") || "To discuss"}\nProject: ${f.get("message")}`,
-    );
+    const payload = {
+      name: String(f.get("name") || ""),
+      email: String(f.get("email") || ""),
+      phone: String(f.get("phone") || ""),
+      company: String(f.get("company") || ""),
+      budget: String(f.get("budget") || ""),
+      message: String(f.get("message") || ""),
+      services: selected,
+      requestedPackage,
+    };
+
+    const briefText = `COGRISS PROJECT ENQUIRY\nPackage: ${requestedPackage || "To discuss"}\nName: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || "Not specified"}\nCompany: ${payload.company || "Not specified"}\nServices: ${selected.join(", ") || "Let’s discuss"}\nBudget: ${payload.budget || "To discuss"}\nProject: ${payload.message}`;
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        delivered?: boolean;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setError(
+          data.error ||
+            "Could not send enquiry right now. You can still download your brief below.",
+        );
+        setPrepared(briefText);
+        setDelivered(false);
+        return;
+      }
+
+      setPrepared(briefText);
+      setDelivered(Boolean(data.delivered));
+    } catch {
+      setError(
+        "Network error while sending enquiry. You can still download your brief below.",
+      );
+      setPrepared(briefText);
+      setDelivered(false);
+    } finally {
+      setSubmitting(false);
+    }
   }
+
   function download() {
     const u = URL.createObjectURL(new Blob([prepared], { type: "text/plain" }));
     const a = document.createElement("a");
@@ -333,6 +386,7 @@ export function EnquiryForm() {
                     : [...v, s.name],
                 );
                 setPrepared("");
+                setDelivered(null);
               }}
             >
               {s.name}
@@ -350,7 +404,10 @@ export function EnquiryForm() {
             placeholder="Alex Morgan"
             required
             maxLength={100}
-            onChange={() => setPrepared("")}
+            onChange={() => {
+              setPrepared("");
+              setDelivered(null);
+            }}
           />
         </label>
         <label>
@@ -362,7 +419,10 @@ export function EnquiryForm() {
             placeholder="alex@company.com"
             required
             maxLength={200}
-            onChange={() => setPrepared("")}
+            onChange={() => {
+              setPrepared("");
+              setDelivered(null);
+            }}
           />
         </label>
       </div>
@@ -375,7 +435,10 @@ export function EnquiryForm() {
             autoComplete="tel"
             placeholder="Your contact number"
             maxLength={30}
-            onChange={() => setPrepared("")}
+            onChange={() => {
+              setPrepared("");
+              setDelivered(null);
+            }}
           />
         </label>
         <label>
@@ -385,7 +448,10 @@ export function EnquiryForm() {
             autoComplete="organization"
             placeholder="Your company or idea"
             maxLength={150}
-            onChange={() => setPrepared("")}
+            onChange={() => {
+              setPrepared("");
+              setDelivered(null);
+            }}
           />
         </label>
       </div>
@@ -396,7 +462,10 @@ export function EnquiryForm() {
             name="budget"
             placeholder="e.g. ₹2–5 lakh, or let’s discuss"
             maxLength={100}
-            onChange={() => setPrepared("")}
+            onChange={() => {
+              setPrepared("");
+              setDelivered(null);
+            }}
           />
         </label>
       </div>
@@ -409,23 +478,44 @@ export function EnquiryForm() {
           minLength={15}
           maxLength={4000}
           rows={4}
-          onChange={() => setPrepared("")}
+          onChange={() => {
+            setPrepared("");
+            setDelivered(null);
+          }}
         />
       </label>
+      {error && (
+        <p className="form-note" role="alert" style={{ color: "#ff7b7b" }}>
+          {error}
+        </p>
+      )}
       <p className="form-note">
-        {CONTACT_EMAIL ? "Prepare your brief, then send it to us by email." : "Online sending is not available yet. You can download your brief."}
+        Submit your brief directly to our team, or download a copy for your records.
       </p>
-      <button className="pill lime" type="submit">
-        Prepare project enquiry <ArrowUpRight size={20} />
+      <button className="pill lime" type="submit" disabled={submitting}>
+        {submitting ? "Sending enquiry..." : "Send project enquiry"}{" "}
+        <ArrowUpRight size={20} />
       </button>
       {prepared && (
         <div role="status" className="form-success">
           <Check />
           <div>
-            <strong>Your project brief is ready.</strong>
-            <p>Your enquiry has not been sent yet.</p>
-            {CONTACT_EMAIL && (
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Project enquiry&body=${encodeURIComponent(prepared)}`}>Send by email ↗</a>
+            <strong>
+              {delivered
+                ? "Your project enquiry has been sent."
+                : "Your project brief is ready."}
+            </strong>
+            <p>
+              {delivered
+                ? "We’ve notified our team and sent a confirmation to your email."
+                : "Email delivery is not configured yet—you can download or email your brief below."}
+            </p>
+            {!delivered && CONTACT_EMAIL && (
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=Project enquiry&body=${encodeURIComponent(prepared)}`}
+              >
+                Send by email ↗
+              </a>
             )}
             <button type="button" onClick={download}>
               Download enquiry ↓

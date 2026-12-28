@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { sendEnquiryEmails } from "@/lib/email";
+import { saveEnquiry } from "@/lib/store";
 
 interface EnquiryPayload {
   name?: string;
@@ -57,6 +59,7 @@ export async function POST(req: Request) {
     );
   }
 
+  const enquiryId = `ENQ-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const enquiryRecord = {
     submittedAt: new Date().toISOString(),
     package: requestedPackage || "To discuss",
@@ -77,6 +80,12 @@ export async function POST(req: Request) {
       body: JSON.stringify(enquiryRecord),
     });
     if (!res.ok) {
+      saveEnquiry({
+        id: enquiryId,
+        ...enquiryRecord,
+        status: "new",
+        delivered: false,
+      });
       return NextResponse.json(
         {
           ok: false,
@@ -86,54 +95,32 @@ export async function POST(req: Request) {
         { status: 502 },
       );
     }
-    return NextResponse.json({ ok: true, delivered: true });
-  }
-
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.ENQUIRY_TO_EMAIL;
-  const fromEmail =
-    process.env.ENQUIRY_FROM_EMAIL || "Cogriss Website <onboarding@resend.dev>";
-
-  if (resendKey && toEmail) {
-    const text = [
-      `New COGRISS Project Enquiry`,
-      `Package: ${enquiryRecord.package}`,
-      `Name: ${enquiryRecord.name}`,
-      `Email: ${enquiryRecord.email}`,
-      `Phone: ${enquiryRecord.phone}`,
-      `Company: ${enquiryRecord.company}`,
-      `Services: ${enquiryRecord.services.join(", ")}`,
-      `Budget: ${enquiryRecord.budget}`,
-      ``,
-      enquiryRecord.message,
-    ].join("\n");
-
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject: `Project enquiry from ${name}${company ? ` (${company})` : ""}`,
-        text,
-      }),
+    saveEnquiry({
+      id: enquiryId,
+      ...enquiryRecord,
+      status: "new",
+      delivered: true,
     });
-    if (!res.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Could not send email notification right now. You can still download your brief below.",
-        },
-        { status: 502 },
-      );
-    }
     return NextResponse.json({ ok: true, delivered: true });
   }
 
-  return NextResponse.json({ ok: true, delivered: false });
+  const emailResult = await sendEnquiryEmails(enquiryRecord, enquiryId);
+  saveEnquiry({
+    id: enquiryId,
+    ...enquiryRecord,
+    status: "new",
+    delivered: emailResult.delivered,
+  });
+  if (emailResult.error) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Could not send email notification right now. You can still download your brief below.",
+      },
+      { status: 502 },
+    );
+  }
+
+  return NextResponse.json({ ok: true, delivered: emailResult.delivered });
 }

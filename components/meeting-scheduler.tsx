@@ -10,11 +10,12 @@ import {
   ChevronRight,
   Clock,
   Download,
+  ExternalLink,
   Globe,
   User,
 } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import type { MeetingBooking } from "@/app/api/meetings/route";
+import type { MeetingBooking, MeetingSlot } from "@/app/api/meetings/route";
 import "@/app/meeting.css";
 
 const TIME_SLOTS = [
@@ -115,13 +116,18 @@ export function MeetingScheduler() {
     toIsoDate(defaultDate),
   );
   const [selectedTime, setSelectedTime] = useState<string>("");
+  const [selectedStartIso, setSelectedStartIso] = useState<string>("");
   const [step, setStep] = useState<"datetime" | "details" | "confirmed">(
     "datetime",
   );
   const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [availableSlots, setAvailableSlots] = useState<MeetingSlot[]>(() =>
+    TIME_SLOTS.map((label) => ({ label })),
+  );
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
-  const [loadedDate, setLoadedDate] = useState<string>("");
-  const loadingSlots = loadedDate !== selectedDate;
+  const [loadedKey, setLoadedKey] = useState<string>("");
+  const currentSlotKey = `${selectedDate}|${timezone}`;
+  const loadingSlots = loadedKey !== currentSlotKey;
 
   const [meetingType, setMeetingType] = useState(MEETING_TYPES[0]);
   const [name, setName] = useState("");
@@ -147,26 +153,53 @@ export function MeetingScheduler() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/meetings?date=${encodeURIComponent(selectedDate)}`)
+    fetch(
+      `/api/meetings?date=${encodeURIComponent(selectedDate)}&timezone=${encodeURIComponent(timezone)}`,
+    )
       .then((res) => res.json())
-      .then((data: { ok?: boolean; bookedSlots?: string[] }) => {
-        if (cancelled) return;
-        const slots = Array.isArray(data.bookedSlots) ? data.bookedSlots : [];
-        setBookedSlots(slots);
-        if (slots.includes(selectedTime)) {
-          setSelectedTime("");
+      .then(
+        (data: {
+          ok?: boolean;
+          availableSlots?: MeetingSlot[];
+          bookedSlots?: string[];
+        }) => {
+          if (cancelled) return;
+          const booked = Array.isArray(data.bookedSlots)
+            ? data.bookedSlots
+            : [];
+          setBookedSlots(booked);
+
+          if (Array.isArray(data.availableSlots)) {
+            setAvailableSlots(data.availableSlots);
+            const stillAvailable = data.availableSlots.some(
+              (s) => s.label === selectedTime,
+            );
+            if (!stillAvailable && selectedTime) {
+              setSelectedTime("");
+              setSelectedStartIso("");
+            }
+          } else {
+            setAvailableSlots(TIME_SLOTS.map((label) => ({ label })));
+            if (booked.includes(selectedTime)) {
+              setSelectedTime("");
+              setSelectedStartIso("");
+            }
+          }
+        },
+      )
+      .catch(() => {
+        if (!cancelled) {
+          setBookedSlots([]);
+          setAvailableSlots(TIME_SLOTS.map((label) => ({ label })));
         }
       })
-      .catch(() => {
-        if (!cancelled) setBookedSlots([]);
-      })
       .finally(() => {
-        if (!cancelled) setLoadedDate(selectedDate);
+        if (!cancelled) setLoadedKey(currentSlotKey);
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedDate, selectedTime]);
+  }, [selectedDate, timezone, currentSlotKey, selectedTime]);
 
   const calendarDays = useMemo(() => {
     const year = viewMonth.getFullYear();
@@ -220,6 +253,7 @@ export function MeetingScheduler() {
         body: JSON.stringify({
           date: selectedDate,
           time: selectedTime,
+          startIso: selectedStartIso || undefined,
           timezone,
           meetingType,
           name,
@@ -267,6 +301,7 @@ export function MeetingScheduler() {
   function resetBooking() {
     setConfirmedBooking(null);
     setSelectedTime("");
+    setSelectedStartIso("");
     setName("");
     setEmail("");
     setCompany("");
@@ -410,6 +445,7 @@ export function MeetingScheduler() {
                         onClick={() => {
                           setSelectedDate(cell.iso);
                           setSelectedTime("");
+                          setSelectedStartIso("");
                         }}
                       >
                         {cell.date.getDate()}
@@ -425,32 +461,41 @@ export function MeetingScheduler() {
                   {formatSlotHeading(selectedDate)}
                 </div>
                 <div className="mtg-slots-list">
-                  {TIME_SLOTS.map((slot) => {
-                    const isBooked = bookedSlots.includes(slot);
-                    const isSelected = selectedTime === slot;
-                    return (
-                      <div key={slot} className="mtg-slot-row">
-                        <button
-                          type="button"
-                          disabled={isBooked || loadingSlots}
-                          aria-pressed={isSelected}
-                          className={`mtg-slot-btn ${isSelected ? "is-selected" : ""}`}
-                          onClick={() => setSelectedTime(slot)}
-                        >
-                          {slot}
-                        </button>
-                        {isSelected && (
+                  {availableSlots.length === 0 && !loadingSlots ? (
+                    <p className="mtg-host-desc" style={{ padding: "8px 0" }}>
+                      No slots available on this date. Please choose another day.
+                    </p>
+                  ) : (
+                    availableSlots.map((slot) => {
+                      const isBooked = bookedSlots.includes(slot.label);
+                      const isSelected = selectedTime === slot.label;
+                      return (
+                        <div key={slot.startIso || slot.label} className="mtg-slot-row">
                           <button
                             type="button"
-                            className="mtg-next-btn"
-                            onClick={() => setStep("details")}
+                            disabled={isBooked || loadingSlots}
+                            aria-pressed={isSelected}
+                            className={`mtg-slot-btn ${isSelected ? "is-selected" : ""}`}
+                            onClick={() => {
+                              setSelectedTime(slot.label);
+                              setSelectedStartIso(slot.startIso || "");
+                            }}
                           >
-                            Next
+                            {slot.label}
                           </button>
-                        )}
-                      </div>
-                    );
-                  })}
+                          {isSelected && (
+                            <button
+                              type="button"
+                              className="mtg-next-btn"
+                              onClick={() => setStep("details")}
+                            >
+                              Next
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             </div>
@@ -573,8 +618,10 @@ export function MeetingScheduler() {
             <div>
               <h2>Meeting Confirmed</h2>
               <p className="mtg-host-desc" style={{ marginTop: 6 }}>
-                Your meeting is booked with {confirmedBooking.host.name}. Save
-                the calendar invite below.
+                Your meeting is booked with {confirmedBooking.host.name}.{" "}
+                {confirmedBooking.emailSent
+                  ? "A confirmation and calendar invite have been sent to your email."
+                  : "Save the calendar invite below."}
               </p>
             </div>
 
@@ -611,7 +658,21 @@ export function MeetingScheduler() {
             </div>
 
             <div className="mtg-confirm-actions">
-              <button type="button" className="pill lime" onClick={downloadIcs}>
+              {confirmedBooking.meetingUrl && (
+                <a
+                  href={confirmedBooking.meetingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill lime"
+                >
+                  <ExternalLink size={16} /> Join Video Call
+                </a>
+              )}
+              <button
+                type="button"
+                className={confirmedBooking.meetingUrl ? "mtg-back-btn" : "pill lime"}
+                onClick={downloadIcs}
+              >
                 <Download size={16} /> Download Calendar Invite (.ics)
               </button>
               <button
