@@ -450,7 +450,7 @@ export function AdminPanel() {
               <AlertTriangle size={16} />
               <span>
                 Using default dev password (<code>cogriss-admin</code>). Set{" "}
-                <code>ADMIN_PASSWORD</code> in <code>.env.local</code> for
+                <code>ADMIN_PASSWORD</code> in <code>.env</code> for
                 production.
               </span>
             </div>
@@ -524,7 +524,7 @@ export function AdminPanel() {
         <div className="admin-banner">
           <AlertTriangle size={16} />
           <span>
-            <code>ADMIN_PASSWORD</code> is not set in <code>.env.local</code>.
+            <code>ADMIN_PASSWORD</code> is not set in <code>.env</code>.
             Currently using the fallback password <code>cogriss-admin</code>.
           </span>
         </div>
